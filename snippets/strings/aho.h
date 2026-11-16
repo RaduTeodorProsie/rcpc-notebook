@@ -1,44 +1,46 @@
 /**
  * Name: Aho-Corasick
- * Description: Automaton over lowercase patterns. After
- *   `build`, `nx` is the full transition table, `cnt[v]` is the
- *   number of patterns ending at state $v$ (as a suffix), and
- *   `ord` lists states in BFS order. For DP over texts that
- *   avoid the patterns, forbid states with `cnt > 0`.
+ * Description: Automaton over nonempty lowercase patterns.
+ *   `add` returns the end node; `ends[i]` is that of pattern $i$
+ *   (equal patterns share it). After `build`: `nx` is the full
+ *   transition table, `link[v]` the longest proper suffix of $v$
+ *   in the trie, `finale[v]` the nearest pattern end strictly up
+ *   the link chain ($0$ if none), `term[v]` the number of
+ *   patterns ending exactly at $v$, `cnt[v]` the number ending
+ *   in state $v$, and `ord` the BFS order (`ord[0] = 0`;
+ *   reverse it to push values along links).
+ *   Patterns ending in state $v$: $v$ if `term[v]`, then
+ *   `for (u = finale[v]; u; u = finale[u])`. For texts
+ *   avoiding all patterns, forbid states with `cnt > 0`.
  * Time: $O(26 dot sum |p_i|)$
  */
 #pragma once
 struct Aho {
-  vector<array<int, 26>> nx; //!
-  vi link, cnt, ord;
-  Aho() : nx(1), link(1), cnt(1) { nx[0].fill(-1); }
-  int add(const string& s) { // returns the end state
+  vector<array<int, 26>> nx{{}}; //!
+  vi link, finale, cnt, term, ord{0}, ends;
+  int add(const string& s) {
     int v = 0;
     for (char ch : s) {
       int c = ch - 'a'; //!
-      if (nx[v][c] < 0) {
-        nx[v][c] = sz(nx);
-        nx.emplace_back().fill(-1);
-        link.push_back(0), cnt.push_back(0);
-      }
+      if (!nx[v][c]) nx[v][c] = sz(nx), nx.emplace_back();
       v = nx[v][c];
     }
-    cnt[v]++;
+    ends.push_back(v);
     return v;
   }
-  void build() {
-    queue<int> q;
-    for (int& u : nx[0])
-      if (u < 0) u = 0;
-      else q.push(u);
-    while (sz(q)) {
-      int v = q.front();
-      q.pop(), ord.push_back(v);
-      cnt[v] += cnt[link[v]];
+  void build() { // 0 = no child: the root is no one's child
+    link = finale = cnt = term = vi(sz(nx));
+    for (int e : ends) term[e]++;
+    rep(i, 0, sz(ord)) { // ord grows: it is the BFS queue
+      int v = ord[i];
       rep(c, 0, 26) { //!
-        int& u = nx[v][c];
-        if (u < 0) u = nx[link[v]][c];
-        else link[u] = nx[link[v]][c], q.push(u);
+        int l = v ? nx[link[v]][c] : 0, &u = nx[v][c];
+        if (!u) u = l;
+        else {
+          link[u] = l, cnt[u] = term[u] + cnt[l];
+          finale[u] = term[l] ? l : finale[l];
+          ord.push_back(u);
+        }
       }
     }
   }
@@ -50,12 +52,12 @@ ll totalMatches(Aho& a, const string& t) {
   for (char c : t) v = a.nx[v][c - 'a'], r += a.cnt[v];
   return r;
 }
-// h[add(p)] = number of occurrences of pattern p in t.
+// h[a.ends[i]] = number of occurrences of pattern i in t.
 vector<ll> hits(Aho& a, const string& t) {
   vector<ll> h(sz(a.nx));
   int v = 0;
   for (char c : t) v = a.nx[v][c - 'a'], h[v]++;
-  for (int i = sz(a.ord) - 1; i >= 0; --i)
+  for (int i = sz(a.ord) - 1; i > 0; --i)
     h[a.link[a.ord[i]]] += h[a.ord[i]];
   return h;
 }
