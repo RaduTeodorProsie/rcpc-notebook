@@ -6,43 +6,32 @@
  * Time: $O(n log n)$
  */
 #pragma once
-vi suffixArray(string s) {
-  s += '\0';
-  int n = sz(s);
-  vi sa(n), c(n), tmp(n), cnt(max(256, n));
-  for (char ch : s) cnt[(unsigned char)ch]++;
-  partial_sum(all(cnt), cnt.begin());
-  rep(i, 0, n) sa[--cnt[(unsigned char)s[i]]] = i;
-  rep(i, 1, n)
-    c[sa[i]] = c[sa[i - 1]] + (s[sa[i]] != s[sa[i - 1]]);
-  for (int k = 1; k < n && c[sa[n - 1]] < n - 1; k <<= 1) {
-    rep(i, 0, n) tmp[i] = (sa[i] - k + n) % n;
-    fill(all(cnt), 0);
-    rep(i, 0, n) cnt[c[i]]++;
-    partial_sum(all(cnt), cnt.begin());
-    for (int i = n - 1; i >= 0; --i)
-      sa[--cnt[c[tmp[i]]]] = tmp[i];
-    vi nc(n);
-    rep(i, 1, n) {
-      pii a = {c[sa[i]], c[(sa[i] + k) % n]};
-      pii b = {c[sa[i - 1]], c[(sa[i - 1] + k) % n]};
-      nc[sa[i]] = nc[sa[i - 1]] + (a != b);
-    }
-    c = nc;
+vi suffixArray(const string& s) {
+  int n = sz(s) + 1, a, b, lim = 256, p = 0;
+  vi x(n), y(n), ws(max(n, lim)), sa(n);
+  rep(i, 0, n - 1) x[i] = (unsigned char)s[i];
+  iota(all(sa), 0);
+  for (int j = 0; p < n; j = max(1, j * 2), lim = p) {
+    p = j, iota(all(y), n - j);
+    rep(i, 0, n) if (sa[i] >= j) y[p++] = sa[i] - j;
+    fill(all(ws), 0);
+    rep(i, 0, n) ws[x[i]]++;
+    rep(i, 1, lim) ws[i] += ws[i - 1];
+    for (int i = n; i--;) sa[--ws[x[y[i]]]] = y[i];
+    swap(x, y), p = 1, x[sa[0]] = 0;
+    rep(i, 1, n) a = sa[i - 1], b = sa[i], x[b] =
+      (y[a] == y[b] && y[a + j] == y[b + j]) ? p - 1 : p++;
   }
-  sa.erase(sa.begin());
-  return sa;
+  return {sa.begin() + 1, sa.end()};
 }
 vi lcpArray(const string& s, const vi& sa) {
-  int n = sz(s), h = 0;
+  int n = sz(s), k = 0;
   vi rk(n), lcp(max(n - 1, 0));
   rep(i, 0, n) rk[sa[i]] = i;
-  rep(i, 0, n) {
-    if (rk[i] == n - 1) { h = 0; continue; }
-    int j = sa[rk[i] + 1];
-    while (max(i, j) + h < n && s[i + h] == s[j + h]) ++h;
-    lcp[rk[i]] = h;
-    if (h) --h;
+  for (int i = 0; i < n; ++i, k -= !!k) {
+    if (rk[i] == n - 1) { k = 0; continue; }
+    for (int j = sa[rk[i] + 1]; s[i + k] == s[j + k];) ++k;
+    lcp[rk[i]] = k;
   }
   return lcp;
 }

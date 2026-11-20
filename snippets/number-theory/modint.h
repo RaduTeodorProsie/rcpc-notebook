@@ -8,24 +8,15 @@ const int MOD = 998244353; //!
 struct mint {
   int v;
   mint(ll x = 0) : v(int((x % MOD + MOD) % MOD)) {}
-  mint& operator+=(mint o) {
-    if ((v += o.v) >= MOD) v -= MOD;
-    return *this;
-  }
-  mint& operator-=(mint o) {
-    if ((v -= o.v) < 0) v += MOD;
-    return *this;
-  }
-  mint& operator*=(mint o) {
-    v = int((ll)v * o.v % MOD);
-    return *this;
-  }
+  mint& operator+=(mint o) { return *this = v + o.v; }
+  mint& operator-=(mint o) { return *this = v - o.v; }
+  mint& operator*=(mint o) { return *this = (ll)v * o.v; }
   mint& operator/=(mint o) { return *this *= o.inv(); }
   friend mint operator+(mint a, mint b) { return a += b; }
   friend mint operator-(mint a, mint b) { return a -= b; }
   friend mint operator*(mint a, mint b) { return a *= b; }
   friend mint operator/(mint a, mint b) { return a /= b; }
-  mint operator-() const { return mint() - *this; }
+  mint operator-() const { return -v; }
   bool operator==(mint o) const { return v == o.v; }
   mint pow(ll e) const {
     mint r = 1, b = *this;

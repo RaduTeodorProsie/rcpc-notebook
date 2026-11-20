@@ -39,26 +39,16 @@ struct Lazy {
       apply(t[c], lz[x]), lz[c] = comp(lz[x], lz[c]);
     lz[x] = none;
   }
-  void update(int l, int r, U f) { upd(l, r, f, 1, 0, n); }
-  void upd(int l, int r, U f, int x, int lo, int hi) {
-    if (r <= lo || hi <= l) return;
-    if (l <= lo && hi <= r) {
-      apply(t[x], f), lz[x] = comp(f, lz[x]);
-      return;
-    }
-    push(x);
-    int m = (lo + hi) / 2;
-    upd(l, r, f, 2 * x, lo, m);
-    upd(l, r, f, 2 * x + 1, m, hi);
-    t[x] = op(t[2 * x], t[2 * x + 1]);
-  }
-  T query(int l, int r) { return qry(l, r, 1, 0, n); }
-  T qry(int l, int r, int x, int lo, int hi) {
+  void update(int l, int r, U f) { go(l, r, f, 1, 0, n); }
+  T query(int l, int r) { return go(l, r, none, 1, 0, n); }
+  T go(int l, int r, U f, int x, int lo, int hi) {
     if (r <= lo || hi <= l) return T{};
-    if (l <= lo && hi <= r) return t[x];
+    if (l <= lo && hi <= r)
+      return apply(t[x], f), lz[x] = comp(f, lz[x]), t[x];
     push(x);
     int m = (lo + hi) / 2;
-    return op(qry(l, r, 2 * x, lo, m),
-              qry(l, r, 2 * x + 1, m, hi));
+    T a = go(l, r, f, 2 * x, lo, m),
+      b = go(l, r, f, 2 * x + 1, m, hi);
+    return t[x] = op(t[2 * x], t[2 * x + 1]), op(a, b);
   }
 };

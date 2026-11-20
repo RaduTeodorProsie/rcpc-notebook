@@ -22,13 +22,7 @@ struct KST {
   vector<ll> melt, lz;
   KST(const vector<Ln>& v)
       : n(sz(v)), t(4 * n), melt(4 * n, INF), lz(4 * n) {
-    if (n) build(1, 0, n, v);
-  }
-  void build(int x, int l, int r, const vector<Ln>& v) {
-    if (r - l == 1) return void(t[x] = v[l]);
-    int m = (l + r) / 2;
-    build(2 * x, l, m, v), build(2 * x + 1, m, r, v);
-    pull(x);
+    rep(i, 0, n) set(i, v[i]);
   }
   void pull(int x) {
     Ln p = t[2 * x], q = t[2 * x + 1];
@@ -40,22 +34,23 @@ struct KST {
   }
   void adv(int x, ll d) { // whole subtree of x
     t[x].b += t[x].a * d, lz[x] += d;
-    if (melt[x] == INF) return; // never changes
-    if ((melt[x] -= d) <= 0) push(x), pull(x);
+    if (melt[x] < INF && (melt[x] -= d) <= 0) // INF: fixed
+      push(x), pull(x);
   }
   void push(int x) {
     if (lz[x]) adv(2 * x, lz[x]), adv(2 * x + 1, lz[x]);
     lz[x] = 0;
   }
-  void heat(int l, int r, ll d) { upd(l, r, d, 1, 0, n); }
-  void upd(int l, int r, ll d, int x, int lo, int hi) {
-    if (r <= lo || hi <= l) return;
-    if (l <= lo && hi <= r) return adv(x, d);
+  void heat(int l, int r, ll d) { go(l, r, d, 1, 0, n); }
+  ll query(int l, int r) { return go(l, r, 0, 1, 0, n); }
+  ll go(int l, int r, ll d, int x, int lo, int hi) {
+    if (r <= lo || hi <= l) return -INF;
+    if (l <= lo && hi <= r) return adv(x, d), t[x].b;
     push(x);
     int m = (lo + hi) / 2;
-    upd(l, r, d, 2 * x, lo, m);
-    upd(l, r, d, 2 * x + 1, m, hi);
-    pull(x);
+    ll a = go(l, r, d, 2 * x, lo, m),
+       b = go(l, r, d, 2 * x + 1, m, hi);
+    return pull(x), max(a, b);
   }
   void set(int i, Ln f) { put(i, f, 1, 0, n); }
   void put(int i, Ln f, int x, int lo, int hi) {
@@ -65,14 +60,5 @@ struct KST {
     if (i < m) put(i, f, 2 * x, lo, m);
     else put(i, f, 2 * x + 1, m, hi);
     pull(x);
-  }
-  ll query(int l, int r) { return qry(l, r, 1, 0, n); }
-  ll qry(int l, int r, int x, int lo, int hi) {
-    if (r <= lo || hi <= l) return -INF;
-    if (l <= lo && hi <= r) return t[x].b;
-    push(x);
-    int m = (lo + hi) / 2;
-    return max(qry(l, r, 2 * x, lo, m),
-               qry(l, r, 2 * x + 1, m, hi));
   }
 };

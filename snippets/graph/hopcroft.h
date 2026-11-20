@@ -48,22 +48,13 @@ struct HK {
 };
 // --- uses ---
 // After run(): (left, right) parts of a min vertex cover.
+// The last bfs marked (dist >= 0) the left vertices that
+// alternating paths reach from free ones; cover = the
+// unmarked left ones and the right neighbours of marked.
 pair<vi, vi> vertexCover(HK& h) {
-  vector<bool> vl(h.n), vr(h.m);
-  queue<int> q;
-  rep(a, 0, h.n) if (h.ml[a] < 0) vl[a] = 1, q.push(a);
-  while (sz(q)) {
-    int a = q.front();
-    q.pop();
-    for (int b : h.g[a])
-      if (!vr[b]) {
-        vr[b] = 1;
-        int c = h.mr[b];
-        if (c >= 0 && !vl[c]) vl[c] = 1, q.push(c);
-      }
-  }
-  vi L, R;
-  rep(a, 0, h.n) if (!vl[a]) L.push_back(a);
+  vi L, R, vr(h.m);
+  rep(a, 0, h.n) if (h.dist[a] < 0) L.push_back(a);
+  else for (int b : h.g[a]) vr[b] = 1;
   rep(b, 0, h.m) if (vr[b]) R.push_back(b);
   return {L, R};
 }

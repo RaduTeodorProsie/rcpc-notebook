@@ -27,13 +27,9 @@ struct PST {
     t.push_back(t[x]);
     if (hi - lo == 1) return t[y].v = v, y;
     int m = (lo + hi) / 2;
-    if (i < m) {
-      int c = upd(t[x].l, lo, m, i, v);
-      t[y].l = c;
-    } else {
-      int c = upd(t[x].r, m, hi, i, v);
-      t[y].r = c;
-    }
+    int c = i < m ? upd(t[x].l, lo, m, i, v)
+                  : upd(t[x].r, m, hi, i, v); // t moves
+    (i < m ? t[y].l : t[y].r) = c;
     t[y].v = op(t[t[y].l].v, t[t[y].r].v);
     return y;
   }

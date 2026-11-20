@@ -57,14 +57,11 @@ struct LCT {
     if (b) t[b].p = p;
     pull(p), pull(x);
   }
-  void splay(int x) {
-    static vi st; // nodes above x in its splay, pushed top-down
-    st = {x};
-    for (int y = x; !isRoot(y); y = t[y].p)
-      st.push_back(t[y].p);
-    for (; sz(st); st.pop_back()) push(st.back());
-    while (!isRoot(x)) {
+  void splay(int x) { // lazies above g act on all below
+    for (push(x); !isRoot(x);) {
       int p = t[x].p, g = t[p].p;
+      if (!isRoot(p)) push(g);
+      push(p), push(x);
       if (!isRoot(p))
         rot((t[g].c[1] == p) == (t[p].c[1] == x) ? p : x);
       rot(x);

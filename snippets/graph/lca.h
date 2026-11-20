@@ -28,12 +28,9 @@ struct LCA {
     return tin[a] <= tin[b] && tout[b] <= tout[a];
   }
   int lca(int a, int b) {
-    if (dep[a] < dep[b]) swap(a, b);
-    for (int k = L - 1; k >= 0; --k)
-      if (dep[a] - (1 << k) >= dep[b]) a = up[k][a];
-    if (a == b) return a;
-    for (int k = L - 1; k >= 0; --k)
-      if (up[k][a] != up[k][b]) a = up[k][a], b = up[k][b];
+    if (anc(a, b)) return a;
+    for (int k = L; k--;)
+      if (!anc(up[k][a], b)) a = up[k][a];
     return up[0][a];
   }
   int dist(int a, int b) {

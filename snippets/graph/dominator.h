@@ -34,16 +34,14 @@ vi dominators(const vector<vi>& g, int s) {
     rg[num[u]].push_back(num[v]);
   }
   rep(i, 0, t) sdom[i] = dsu[i] = best[i] = i;
-  auto find = [&](int v) { // min sdom on the DSU path, compress
-    if (dsu[v] == v) return v;
-    st.clear(); // v and its ancestors below the top two
+  auto find = [&](int v) { // min sdom on the DSU path
+    st.clear(); // the path below the top two
     for (int u = v; dsu[dsu[u]] != dsu[u]; u = dsu[u])
       st.push_back(u);
-    int r = sz(st) ? dsu[st.back()] : dsu[v];
-    for (int k = sz(st) - 1; k >= 0; --k) {
-      int u = st[k], p = k + 1 < sz(st) ? st[k + 1] : r;
+    for (int k = sz(st); k--;) { // compress top-down
+      int u = st[k], p = dsu[u];
       if (sdom[best[p]] < sdom[best[u]]) best[u] = best[p];
-      dsu[u] = r;
+      dsu[u] = dsu[p];
     }
     return best[v];
   };
