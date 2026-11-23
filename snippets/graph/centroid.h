@@ -3,17 +3,20 @@
  * Description: `go(solve)` calls `solve(c)` for every centroid, top-down.
  *   Inside, vertices with `removed` set belong to earlier levels,
  *   so a DFS from `c` that avoids them sees exactly the current
- *   component. `cpar` is the centroid tree. `go()` starts at vertex $0$;
- *   forest: `go(solve, v)` for each `v` not yet `removed`.
- * Time: $O(n log n)$ plus the work in `solve`
+ *   component. `cpar` is the centroid tree. `anc[v]` lists v's
+ *   centroid ancestors with their distance to v, root first, ending
+ *   at $(v, 0)$; just `go([](int) {})` builds it. `go()` starts at
+ *   vertex $0$; forest: `go(solve, v)` for each `v` not yet `removed`.
+ * Time: $O(n log n)$ plus the work in `solve`; `anc` is $O(n log n)$
  */
 #pragma once
 struct Centroid {
   vector<vi> g;
   vi siz, cpar;
   vector<bool> removed;
+  vector<vector<pii>> anc;
   Centroid(const vector<vi>& g) : g(g), siz(sz(g)),
-      cpar(sz(g), -1), removed(sz(g)) {}
+      cpar(sz(g), -1), removed(sz(g)), anc(sz(g)) {}
   int calc(int v, int p) {
     siz[v] = 1;
     for (int u : g[v])
@@ -26,10 +29,16 @@ struct Centroid {
         return find(u, v, tot);
     return v;
   }
+  void dists(int v, int p, int c, int d) {
+    anc[v].push_back({c, d});
+    for (int u : g[v])
+      if (u != p && !removed[u]) dists(u, v, c, d + 1);
+  }
   template <class F>
   void go(F solve, int v = 0, int p = -1) {
     int c = find(v, -1, calc(v, -1));
-    cpar[c] = p, solve(c), removed[c] = true;
+    cpar[c] = p, dists(c, -1, c, 0);
+    solve(c), removed[c] = true;
     for (int u : g[c])
       if (!removed[u]) go(solve, u, c);
   }
@@ -67,3 +76,19 @@ ll pathsUpTo(const vector<vi>& g, int K) {
   });
   return ans;
 }
+// Mark vertices; distance to the nearest marked one.
+// O(log n) each. query is >= 1e9 if nothing is marked.
+struct Nearest {
+  Centroid cd;
+  vi best;
+  Nearest(const vector<vi>& g)
+      : cd(g), best(sz(g), 1e9) { cd.go([](int) {}); }
+  void mark(int v) {
+    for (auto [c, d] : cd.anc[v]) best[c] = min(best[c], d);
+  }
+  int query(int v) {
+    int r = 1e9;
+    for (auto [c, d] : cd.anc[v]) r = min(r, best[c] + d);
+    return r;
+  }
+};

@@ -97,5 +97,25 @@ int main() {
       for (int x = v; x >= 0; x = cd.cpar[x]) ++d;
       CHECK(d <= __lg(n) + 2);
     }
+    auto dist = [&](int a, int b) { return dep[a] + dep[b] - 2 * dep[naive(a, b)]; };
+    // anc: centroid-tree ancestors, root first, with tree distances
+    rep(v, 0, n) {
+      vi want;
+      for (int x = v; x >= 0; x = cd.cpar[x]) want.push_back(x);
+      reverse(all(want));
+      CHECK(sz(cd.anc[v]) == sz(want) && cd.anc[v].back() == pii(v, 0));
+      rep(i, 0, sz(want)) CHECK(cd.anc[v][i] == pii(want[i], dist(v, want[i])));
+    }
+    // Nearest marked vertex
+    Nearest nr(g);
+    vi marked;
+    rep(q, 0, 100) {
+      int v = rnd(0, n - 1);
+      if (rnd(0, 2) == 0) nr.mark(v), marked.push_back(v);
+      int want = 1e9;
+      for (int m : marked) want = min(want, dist(v, m));
+      int got = nr.query(v);
+      CHECK(marked.empty() ? got >= 1e9 : got == want);
+    }
   }
 }
