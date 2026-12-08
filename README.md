@@ -42,12 +42,13 @@ snippet is ever split across a column or a page**.
   their own (Mo's main loop, the lazy segment tree variants); tests
   `#include` them or swap them in (see below).
 - The 6-character hash next to each title is
-  `grep -v //! | cpp -dD -P -fpreprocessed | grep -v '^#define __' | tr -d '[:space:]' | md5sum | cut -c-6`
-  of the printed code without its shaded (`//!`) lines, so a typed copy
-  can be checked with `hash.sh` as long as the shaded lines end in `//!`
-  there too (then they can be edited without changing the hash);
-  `sh hash.sh sol.cpp 40 75` hashes only lines 40–75 of a bigger file,
-  and in Vim `\h` on a visual selection does the same (`vimrc.vim`).
+  `grep -v //! | tr -d '[:space:]' | md5sum | cut -c-6`
+  of the printed code without its comments and its shaded (`//!`) lines,
+  so a copy typed without comments can be checked with `hash.sh` as long
+  as the shaded lines end in `//!` there too (then they can be edited
+  without changing the hash); `sed -n 40,75p sol.cpp | sh hash.sh`
+  hashes only lines 40–75 of a bigger file, and in Vim `\h` on a visual
+  selection does the same (`vimrc.vim`).
 
 ## Tests
 
@@ -86,7 +87,10 @@ generator per input model (`gen_array.py`, `gen_queries.py`, `gen_string.py`,
 packs columns one at a time. Each column gets the next snippet plus the
 subset of the next few that fills it best, and a gap a snippet doesn't fit
 is filled by a later one. A snippet taller than a whole column first moves
-its Uses block to its own box, and only then is cut at a blank line. A
+its Uses block to its own box, and only then is cut at a blank line; later
+snippets may fill the space below the first box. So in a chapter with such
+snippets, list the short snippets after them in `notebook.toml`, or they are
+used up before those gaps come along. A
 snippet with no blank line that is still too tall would run off the page,
 so `build.py` reports any column that overflows (and `--check` fails).
 Columns are labelled `1a`, `1b`, ... and the contents page points to them.

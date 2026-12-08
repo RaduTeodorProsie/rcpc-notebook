@@ -104,8 +104,8 @@ def strip_c_comments(s):
 
 
 def code_hash(code, marks=()):
-    """What hash.sh prints for the code typed with //! after each marked line:
-    `grep -v //! | cpp -dD -P -fpreprocessed | grep -v '^#define __' | tr -d '[:space:]' | md5sum | cut -c-6`."""
+    """What hash.sh prints for the code typed without comments and with //! after each marked line:
+    `grep -v //! | tr -d '[:space:]' | md5sum | cut -c-6`."""
     code = "\n".join(l for i, l in enumerate(code.split("\n"), 1) if i not in marks)
     flat = re.sub(r"\s", "", strip_c_comments(code))
     if not flat:

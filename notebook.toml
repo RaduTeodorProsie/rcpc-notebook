@@ -23,7 +23,7 @@ max_cols = 60         # build.py warns about code lines wider than this
 [[chapter]]
 name = "Contest"
 dir = "contest"
-files = ["setup.typ", "vimrc.vim", "bashrc.sh", "template.cpp", "hash.sh",
+files = ["setup.typ", "+vimrc.vim", "+bashrc.sh", "+template.cpp", "+hash.sh",
          "stresstutorial.typ", "stress.sh", "gen_array.py", "gen_queries.py",
          "gen_string.py", "gen_tree.py", "gen_graph.py", "speedup.cpp",
          "troubleshoot.typ"]
@@ -68,8 +68,8 @@ files = ["spfa.h", "dinic.h", "mcmf.h", "mincirc.h", "hopcroft.h", "hungarian.h"
 [[chapter]]
 name = "Strings"
 dir = "strings"
-files = ["kmp.h", "zfunc.h", "manacher.h", "hashing.h", "suffixarray.h", "sam.h",
-         "aho.h", "eertree.h", "lyndon.h"]
+files = ["kmp.h", "zfunc.h", "aho.h", "suffixarray.h", "sam.h", "manacher.h",
+         "eertree.h", "hashing.h", "lyndon.h"]  # short ones last: they fill the gaps
 
 [[chapter]]
 name = "Geometry"

@@ -243,7 +243,9 @@
       // Candidates: the next few snippets after the first one.
       let cand = range(1, rem.len()).filter(i => not rem.at(i).pinned)
       cand = cand.slice(0, calc.min(window - 1, cand.len()))
-      if first.pinned or window <= 1 { cand = () }
+      // Pinned units keep their order; but when the next part of a split snippet
+      // does not fit, later snippets may plug the gap above its column break.
+      if (first.pinned and (first.part == 0 or first.h <= space)) or window <= 1 { cand = () }
       let subsets = ((),)
       for i in cand { subsets += subsets.map(s => s + (i,)) }
       let tot-of(s) = s.map(i => rem.at(i).h + gap).sum(default: 0pt)
