@@ -15,15 +15,12 @@ vector<T> interp(vector<T> x, vector<T> y) {
   vector<T> r(n), b(n); // b: prod of (X - x_j), j < k
   rep(k, 0, n - 1) rep(i, k + 1, n) // Newton differences
     y[i] = (y[i] - y[k]) / (x[i] - x[k]);
+  T last = 0;
   b[0] = 1;
-  rep(k, 0, n) {
-    T last = 0;
-    rep(i, 0, n) {
-      r[i] += y[k] * b[i];
-      T cur = b[i];
-      b[i] = last - cur * x[k];
-      last = cur;
-    }
+  rep(k, 0, n) rep(i, 0, n) { // b *= (X - x_k)
+    r[i] += y[k] * b[i];
+    swap(last, b[i]);
+    b[i] -= last * x[k];
   }
   return r;
 }

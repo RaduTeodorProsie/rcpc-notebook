@@ -18,16 +18,13 @@ ull powm(ull b, ull e, ull m) {
 }
 bool isPrime(ull n) {
   if (n < 2 || n % 6 % 4 != 1) return (n | 1) == 3;
-  ull d = n - 1;
-  int s = __builtin_ctzll(d);
-  d >>= s;
+  ull s = __builtin_ctzll(n - 1), d = n >> s;
   for (ull a : {2, 325, 9375, 28178, 450775, 9780504,
                 1795265022}) {
-    ull x = powm(a % n, d, n);
-    if (x == 0 || x == 1 || x == n - 1) continue;
-    for (int i = 1; i < s && x != n - 1; ++i)
-      x = mulm(x, x, n);
-    if (x != n - 1) return false;
+    ull p = powm(a % n, d, n), i = s;
+    while (p != 1 && p != n - 1 && a % n && i--)
+      p = mulm(p, p, n);
+    if (p != n - 1 && i != s) return false;
   }
   return true;
 }

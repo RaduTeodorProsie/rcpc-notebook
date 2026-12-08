@@ -22,15 +22,11 @@ ull rho(ull n) {
   }
   return __gcd(prd, n);
 }
-void factorRec(ull n, vector<ull>& out) {
-  if (n < 2) return;
-  if (isPrime(n)) return out.push_back(n);
-  ull d = rho(n);
-  factorRec(d, out), factorRec(n / d, out);
-}
 vector<ull> factor(ull n) {
-  vector<ull> f;
-  factorRec(n, f);
-  sort(all(f));
-  return f;
+  if (n < 2) return {};
+  if (isPrime(n)) return {n};
+  ull d = rho(n);
+  auto l = factor(d), r = factor(n / d);
+  l.insert(l.end(), all(r)), sort(all(l));
+  return l;
 }
