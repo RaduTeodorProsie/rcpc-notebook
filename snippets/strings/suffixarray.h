@@ -43,7 +43,7 @@ ll distinctSubstrings(const string& s) {
   for (int x : lcp) r -= x;
   return r;
 }
-// Longest common substring: (length, start in s).
+// Longest common substring: (length, start in s). No '\1'.
 pii commonSubstring(const string& s, const string& t) {
   string u = s + '\1' + t;
   vi sa = suffixArray(u), lcp = lcpArray(u, sa);

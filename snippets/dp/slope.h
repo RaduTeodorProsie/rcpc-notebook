@@ -33,7 +33,7 @@ struct Slope {
     pushR(a), pushL(topR()), R.pop();
   }
   void addAbs(ll a) { addRight(a), addLeft(a); }
-  void merge(Slope& g) { // f += g; g is emptied
+  void merge(Slope& g) { // f += g; g is destroyed
     if (sz(L) + sz(R) < sz(g.L) + sz(g.R)) swap(*this, g);
     mn += g.mn;
     for (; sz(g.L); g.L.pop()) addLeft(g.L.top() + g.addL);

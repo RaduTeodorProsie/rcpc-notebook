@@ -5,7 +5,7 @@
  *   makes $v$ produce $s$ units ($s < 0$: consume). `solve`
  *   returns the cheapest feasible flow's cost, or `LLONG_MAX`;
  *   then `flow(i)` is the flow on edge $i$. Negative edges start
- *   saturated, so the rest is plain min-cost flow from a super
+ *   saturated (so no huge `hi` there); the rest is plain min-cost flow from a super
  *   source. Min-cost max $s$–$t$ flow with negative cycles: find
  *   the max flow $F$ first, then add edge $t -> s$ with
  *   $l o = h i = F$.
@@ -31,14 +31,14 @@ struct MinCirc {
     return sz(es) - 1;
   }
   ll solve() {
-    ll need = 0;
+    ll need = 0, bal = 0;
     rep(v, 0, n) {
-      ll s = sup[v];
+      ll s = sup[v]; bal += s;
       if (s > 0) f.addEdge(n, v, s, 0), need += s;
       if (s < 0) f.addEdge(v, n + 1, -s, 0);
     }
     auto [fl, co] = f.flow(n, n + 1);
-    return fl < need ? LLONG_MAX : base + co;
+    return fl < need || bal ? LLONG_MAX : base + co;
   }
   ll flow(int i) {
     auto [a, j, lo, hi, neg] = es[i];

@@ -7,9 +7,9 @@
  *   $hat(a)_k$ = zeta transform of $a$ restricted to masks with $k$
  *   bits, multiply as polynomials in $k$
  *   ($hat(c)_k = sum_(i+j=k) hat(a)_i hat(b)_j$ pointwise), Möbius
- *   back, and read $c_m$ from the layer $k = |m|$. Use: DP over
- *   partitions of a set into parts, $f(m) = sum f(s) g(m without s)$
- *   layer by layer (exp of a set power series).
+ *   back, and read $c_m$ from the layer $k = |m|$. Sum over
+ *   partitions of a set into parts (exp of $g$): $f = {1}$; for each
+ *   bit $i$ append `subsetConv(f,` $g[2^i..2^(i+1))$`)` to $f$.
  * Time: $O(2^n n^2)$, memory $2 (n+1) 2^n$ values
  */
 #pragma once
@@ -27,13 +27,14 @@ vector<mint> subsetConv(const vector<mint>& a,
   auto tr = [&](vector<mint>& f, int s) { // zeta / Möbius
     for (int h = 1; h < N; h *= 2)
       for (int i = 0; i < N; i += 2 * h)
-        rep(m, i, i + h) f[m + h] += f[m] * s;
+        rep(m, i, i + h) f[m + h] += s > 0 ? f[m] : -f[m];
   };
   rep(k, 0, n + 1) tr(A[k], 1), tr(B[k], 1);
   vector<mint> t(n + 1);
   rep(m, 0, N) { // product of the polynomials in k, into A
     fill(all(t), 0);
-    rep(k, 0, n + 1) rep(i, 0, k + 1) t[k] += A[i][m] * B[k - i][m];
+    for (int p = __builtin_popcount(m), k = p; k <= n; ++k)
+      rep(i, k - p, p + 1) t[k] += A[i][m] * B[k - i][m];
     rep(k, 0, n + 1) A[k][m] = t[k];
   }
   rep(k, 0, n + 1) tr(A[k], -1);

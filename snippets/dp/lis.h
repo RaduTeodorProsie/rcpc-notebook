@@ -1,7 +1,7 @@
 /**
  * Name: Longest increasing subsequence
  * Description: Indices of a longest strictly increasing
- *   subsequence. For non-decreasing, use `upper_bound`.
+ *   subsequence. Non-decreasing: `<=` in the comparator.
  * Time: $O(n log n)$
  */
 #pragma once

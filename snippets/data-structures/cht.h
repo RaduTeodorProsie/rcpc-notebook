@@ -5,8 +5,8 @@
  *   range of $x$ (Li Chao needs one) and $O(n)$ memory. Keeps the
  *   upper envelope sorted by slope; `p` is the last $x$ where a
  *   line is on top. Minimum: add $(-k, -m)$ and negate the answer.
- *   Values must fit in `ll` at the queried $x$; add a line
- *   before the first `query`.
+ *   Keep $|m| <= 4 dot 10^18$ and values at the queried $x$ in `ll`.
+ *   Add a line before the first `query`, e.g. $(0, -4 dot 10^18)$.
  * Time: $O(log n)$
  */
 #pragma once

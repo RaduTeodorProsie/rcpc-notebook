@@ -5,7 +5,7 @@
  *   are isomorphic (children in any order). A class is the sorted
  *   list of the children's classes, numbered through the global
  *   map `cls`: exact (no hashing), and numbers from different
- *   trees can be compared. The class of every subtree: store the
+ *   trees can be compared (do not clear `cls`). The class of every subtree: store the
  *   return value per vertex. `treeClass(g)` does the same for
  *   unrooted trees ($n >= 1$): it roots at the centroid, or at
  *   both if there are two, and keeps the smaller number.

@@ -8,7 +8,7 @@ const int MOD = 998244353; //!
 struct mint {
   int v;
   mint(ll x = 0) : v(int((x % MOD + MOD) % MOD)) {}
-  mint& operator+=(mint o) { return *this = v + o.v; }
+  mint& operator+=(mint o) { return *this = (ll)v + o.v; }
   mint& operator-=(mint o) { return *this = v - o.v; }
   mint& operator*=(mint o) { return *this = (ll)v * o.v; }
   mint& operator/=(mint o) { return *this *= o.inv(); }
@@ -27,7 +27,7 @@ struct mint {
   mint inv() const { return pow(MOD - 2); }
 };
 // --- uses ---
-// Binomials: call initFact(max n) once.
+// Binomials: call initFact(max n) once; max n < MOD.
 vector<mint> fact, ifact;
 void initFact(int n) {
   fact.assign(n + 1, 1), ifact.assign(n + 1, 1);

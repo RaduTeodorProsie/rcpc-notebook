@@ -1,8 +1,8 @@
 /**
  * Name: Minkowski sum
- * Description: Sum of two convex polygons, each counter-clockwise
- *   with at least 2 points; the result is convex and
- *   counter-clockwise but may contain collinear points. Distance
+ * Description: Sum of two convex polygons as returned by `hull`
+ *   (counter-clockwise, no collinear points), at least 2 points
+ *   each; the result is of the same kind. Distance
  *   between convex $A$ and $B$: distance from origin to $A + (-B)$.
  * Time: $O(n + m)$
  */

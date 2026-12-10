@@ -1,10 +1,10 @@
 /**
  * Name: Extended Euclid and CRT
  * Description: *Needs `__int128`* (`crt`: $t m$ can exceed
- *   $2^63$). `euclid` finds $x, y$ with $a x + b y = gcd(a, b)$.
+ *   $2^63$). `euclid` finds $x, y$ with $a x + b y = plus.minus gcd(a, b)$ ($+$ if $a, b >= 0$).
  *   `crt` solves $x equiv a space (mod m)$, $x equiv b space (mod n)$,
  *   returning $(x, op("lcm")(m, n))$ with $0 <= x < op("lcm")$, or
- *   $(-1, -1)$. Fold it over a list for more congruences.
+ *   $(-1, -1)$. More congruences: fold, but stop at $-1$.
  * Time: $O(log min(m, n))$
  */
 #pragma once

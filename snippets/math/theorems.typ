@@ -27,7 +27,7 @@ cover $a$ $=$ longest strictly increasing subsequence.]
 $u$ forces $v$ for every edge $u -> v$: (sum of the positive weights)
 $-$ min cut, with $s -> v$ of capacity $w_v$ if $w_v > 0$, $v -> t$ of
 capacity $-w_v$ if $w_v < 0$ and the graph's edges $infinity$. The
-chosen set is the $s$ side (`minCut`).]
+chosen set is the $s$ side (`minCut` in `dinic.h`).]
 
 #t[Matrix-tree][$L_(v v)$ = total weight of the edges at $v$,
 $L_(u v) = -$(total weight of the edges $u v$); unweighted: weight $1$
@@ -41,12 +41,12 @@ $L_(v v)$ = weight _leaving_ $v$, those pointing towards $r$. Delete
 row and column $r$. \
 _Exactly $k$ special edges:_ give them weight $x$, take $det$ at
 $x = 0..n-1$, then `interp`: coefficient of $x^k$. \
-_Euler circuits of a directed graph (BEST):_ (trees towards any $r$)
-$dot product_v (op("out")(v) - 1)!$. \
+_Directed Euler circuits (BEST)_ if in $=$ out everywhere, up to
+rotation: (trees towards any $r$) $dot product_v (op("out")(v) - 1)!$. \
 _Closed forms:_ $K_n$: $n^(n-2)$. $K_(a,b)$: $a^(b-1) b^(a-1)$. Trees
 with degrees $d_i$: $(n-2)! \/ product (d_i - 1)!$. Ways to join
 components of sizes $s_1..s_k$ into one tree:
-$s_1 dots.c s_k dot n^(k-2)$.]
+$s_1 dots.c s_k dot n^(k-2)$ ($1$ if $k = 1$).]
 
 #t[LGV][DAG (often a grid), sources $a_1..a_k$, sinks $b_1..b_k$,
 $M_(i j)$ = number of paths $a_i -> b_j$ (weighted: sum of the products
@@ -59,7 +59,7 @@ On a grid: sources and sinks in the same order along the border, and
 $M_(i j) = binom(Delta x + Delta y, Delta x)$ ($0$ if $Delta x$ or
 $Delta y$ is negative). \
 _Paths may touch but not cross:_ shift source and sink $i$ by
-$(i, -i)$ ($i$ grows towards the lower right), then count disjoint
+$(i, -i)$ ($i$ grows towards the lower right, $y$ up), then count disjoint
 ones. \
 _Example:_ two paths $(0,0) -> (n,m)$ meeting only at the ends =
 disjoint paths from $(0,1), (1,0)$ to $(n-1,m), (n,m-1)$:
@@ -73,7 +73,7 @@ next $d$ largest; repeat. \
 _Bipartite (Gale–Ryser):_ left degrees $a_1 >= dots >= a_n$, right
 degrees $b_j$: iff $sum a_i = sum b_j$ and for every $k$:
 $sum_(i<=k) a_i <= sum_j min(b_j, k)$. \
-_Tree:_ iff all $d_i >= 1$ and $sum d_i = 2(n-1)$. \
+_Tree_ ($n >= 2$): iff all $d_i >= 1$ and $sum d_i = 2(n-1)$. \
 _Tournament (Landau):_ scores $s_1 <= dots <= s_n$: iff
 $sum_(i<=k) s_i >= binom(k, 2)$ for every $k$, with equality at
 $k = n$.]

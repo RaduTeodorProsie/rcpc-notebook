@@ -18,14 +18,13 @@ int main() {
     rep(j, 1, K + 1) rep(i, 1, n + 1) rep(k, 0, i) if (B[j - 1][k] < INF)
       B[j][i] = min(B[j][i], B[j - 1][k] + C(k, i));
     rep(j, 1, K + 1) {
-      dp.assign(n + 1, INF);
-      dc(1, n + 1, 0, n, C, prev, dp);
-      rep(i, 1, n + 1) CHECK(dp[i] == B[j][i], "j=%d i=%d", j, i);
-      vector<ll> dp2(n + 1, INF);  // a lambda passed directly
-      dc(1, n + 1, 0, n, [&](int k, int i) { return C(k, i); }, prev, dp2);
+      dp.assign(n + 1, 0);  // dc must overwrite dp[0] too
+      dc(0, n + 1, 0, n, C, prev, dp);
+      rep(i, 0, n + 1) CHECK(dp[i] == B[j][i], "j=%d i=%d", j, i);
+      vector<ll> dp2(n + 1);  // a lambda passed directly
+      dc(0, n + 1, 0, n, [&](int k, int i) { return C(k, i); }, prev, dp2);
       CHECK(dp2 == dp);
       prev = dp;
-      prev[0] = INF;
     }
   }
   rep(it, 0, 300) {  // optimal merge of stones

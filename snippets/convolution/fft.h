@@ -1,7 +1,7 @@
 /**
  * Name: FFT
  * Description: Convolution with complex doubles. Rounded results
- *   are exact while $|"result"| lt.tilde 10^15$; use NTT otherwise.
+ *   are exact while $sum |a_i b_j| lt.tilde 3 dot 10^14$; use NTT otherwise.
  * Time: $O(n log n)$
  */
 #pragma once

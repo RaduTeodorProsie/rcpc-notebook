@@ -3,8 +3,8 @@
  * Description: Ordered set: `find_by_order(k)` is the $k$-th
  *   element (0-based), `order_of_key(x)` counts elements $< x$.
  *   Multiset: store pairs (value, unique id); `less_equal`
- *   breaks `erase` and `find`. `gp_hash_table` is
- *   a fast hash map; the custom hash resists anti-hash tests.
+ *   breaks `erase` and `find`. `hmap` is a fast
+ *   hash map (`gp_hash_table` is very slow after erases); the custom hash resists anti-hash tests.
  * Time: $O(log n)$; hash map $O(1)$ expected
  */
 #pragma once
@@ -24,4 +24,4 @@ struct chash {
   }
 };
 template <class K, class V>
-using hmap = gp_hash_table<K, V, chash>;
+using hmap = cc_hash_table<K, V, chash>;

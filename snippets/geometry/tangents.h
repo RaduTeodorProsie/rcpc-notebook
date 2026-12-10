@@ -4,7 +4,7 @@
  *   circle 1, point on circle 2): outer ones as given, inner ones
  *   with $-r_2$ instead of $r_2$. $0$, $1$ or $2$ lines; none for equal
  *   centres. From a point $p$: `tangents(c, r, p, 0)`, the touching
- *   points are the `.first`s (none if $p$ is inside, one if on).
+ *   points are the `.first`s (none if $p$ is inside, one if on; no eps).
  */
 #pragma once
 #include "point.h"

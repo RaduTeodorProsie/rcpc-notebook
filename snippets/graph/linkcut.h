@@ -11,7 +11,8 @@
  *   $v$ at its top; `reroot(v)` then reverses that path (lazily),
  *   so $v$ becomes the root. A query on $u..v$: reroot at $u$,
  *   access $v$, read $v$'s aggregate. Other aggregates: change
- *   `N`, `apply`, `pull`. Max with ties, min, gcd work the same;
+ *   `N`, `apply`, `pull`. Max with ties, min work the same
+ *   (`t[0]` = identity), gcd only without path add;
  *   for an order-dependent one (e.g. hash of the path) keep it
  *   for both directions and swap them on reversal. Edge values:
  *   make each edge a vertex of its own, linked to both ends.

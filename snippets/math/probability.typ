@@ -16,7 +16,7 @@
   sec[Markov chains],
   [Steps], [$P_(i j)$ = probability to move from $i$ to $j$. With the row vector $p$ of state probabilities, after $k$ steps: $p P^k$ (`matrix.h`)],
   [Stationary], [$pi P = pi$, $sum pi_i = 1$. If every state reaches every other: $pi_i = 1\/E["return time to" i]$. Random walk on a connected undirected graph: $pi_v = deg v\/(2m)$. If also aperiodic (gcd of cycle lengths $1$), $p P^k -> pi$ from any start],
-  [Absorbing], [absorbing states have $P_(i i) = 1$. Probability of ending in absorbing $t$: $a_t = 1$, $a = 0$ at the other absorbing states, otherwise $a_i = sum_j P_(i j) a_j$. Expected steps: $e = 0$ when absorbed, otherwise $e_i = 1 + sum_j P_(i j) e_j$. Solve with `gauss`, or as a DP if the moves never return],
+  [Absorbing], [absorbing states have $P_(i i) = 1$. Probability of ending in absorbing $t$: $a_t = 1$, $a = 0$ at the other absorbing states, otherwise $a_i = sum_j P_(i j) a_j$. Expected steps: $e = 0$ when absorbed, otherwise $e_i = 1 + sum_j P_(i j) e_j$. Solve with `gauss` (for $e$ leave out states that cannot be absorbed), or as a DP if the moves never return],
   sec[Linear algebra],
   [Rank one], [$det(A + u v^T) = (1 + v^T A^(-1) u) det A$, #h(2pt) $(A + u v^T)^(-1) = A^(-1) - (A^(-1) u v^T A^(-1))\/(1 + v^T A^(-1) u)$: update an inverse in $O(n^2)$],
   [Cramer], [$A x = b$: $x_i = det A_i \/ det A$, $A_i$ = $A$ with column $i$ replaced by $b$],

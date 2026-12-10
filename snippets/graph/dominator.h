@@ -12,9 +12,9 @@
  *   path reaches $v$ through vertices numbered above $v$ only; it
  *   is computed backwards in DFS order with a DSU that returns the
  *   smallest `sdom` on a forest path. Then
- *   $"idom"(v) = "sdom"(v)$ unless some $u$ on the tree path
- *   $"sdom"(v) .. v$ has a smaller `sdom`, in which case
- *   $"idom"(v) = "idom"(u)$. No recursion, so long paths are fine.
+ *   $"idom"(v) = "sdom"(v)$ unless the $u$ with the smallest
+ *   `sdom` on the tree path below $"sdom"(v)$ has a smaller one:
+ *   then $"idom"(v) = "idom"(u)$. No recursion, so long paths are fine.
  * Time: $O((n + m) log n)$
  */
 #pragma once
@@ -30,7 +30,8 @@ vi dominators(const vector<vi>& g, int s) {
     if (it[v] == sz(g[v])) { st.pop_back(); continue; }
     int u = g[v][it[v]++];
     if (num[u] < 0)
-      par[t] = num[v], ord[t] = u, num[u] = t++, st.push_back(u);
+      par[t] = num[v], ord[t] = u, num[u] = t++,
+      st.push_back(u);
     rg[num[u]].push_back(num[v]);
   }
   rep(i, 0, t) sdom[i] = dsu[i] = best[i] = i;

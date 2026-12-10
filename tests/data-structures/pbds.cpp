@@ -23,4 +23,14 @@ int main() {
   }
   for (auto [k, v] : m) CHECK(h[k] == v);
   CHECK((int)h.size() == sz(m));
+  hmap<ll, int> w;  // sliding window: many erases must stay fast
+  vector<ll> k(500000);
+  for (auto& x : k) x = (ll)trng();
+  auto st = clock();
+  rep(i, 0, sz(k)) {
+    w[k[i]] = i;
+    if (i >= 10000) w.erase(k[i - 10000]);
+  }
+  CHECK(w.size() == 10000);
+  CHECK(double(clock() - st) / CLOCKS_PER_SEC < 3);
 }

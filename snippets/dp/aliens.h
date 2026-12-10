@@ -5,8 +5,8 @@
  *   $"opt"$ convex in $j$ for a minimum, concave for a maximum (check
  *   by brute force). `solve(l)` charges $l$ per item: min of cost
  *   $+ l dot$ items (maximum: max of value $- l dot$ items), and that
- *   solution's item count, *ties towards fewer items* (compare
- *   (cost, count) pairs). Larger $lambda$, fewer items: `aliens`
+ *   solution's item count, *ties towards fewer items* (min of
+ *   (cost, count), max of (value, $-$count)). Larger $lambda$, fewer items: `aliens`
  *   takes the smallest $lambda$ with count $<= k$, where $k$ items
  *   are optimal too, and returns that minimum $- lambda k$. \
  *   – $C > |"opt"(j) - "opt"(j-1)|$ for all $j$; keep it tight:
@@ -15,6 +15,7 @@
  *   be: integer costs, or scale. Real costs: search $lambda$ over
  *   doubles. \
  *   – Exactly $k$: `aliens(solve, k, -C, C)`; it must be possible.
+ *   Maximum: negate `aliens(g, k, -C, C)`, `g` as in `maxAtMost`.
  * Time: $O(log C)$ calls to `solve`
  */
 #pragma once
@@ -38,10 +39,14 @@ template <class F> ll minAtLeast(F f, int k, ll C) {
 }
 // Maximum; solve(l) = {max value - l * items, items}.
 template <class F> ll maxAtMost(F f, int k, ll C) {
-  auto g = [&](ll l) { auto [v, c] = f(l); return pair(-v, c); };
+  auto g = [&](ll l) {
+    auto [v, c] = f(l); return pair(-v, c);
+  };
   return -aliens(g, k, 0, C);
 }
 template <class F> ll maxAtLeast(F f, int k, ll C) {
-  auto g = [&](ll l) { auto [v, c] = f(l); return pair(-v, c); };
+  auto g = [&](ll l) {
+    auto [v, c] = f(l); return pair(-v, c);
+  };
   return -aliens(g, k, -C, 0);
 }

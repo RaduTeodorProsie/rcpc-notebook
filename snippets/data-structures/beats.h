@@ -9,7 +9,7 @@
  *   (`mx2 < v`) holds when it changes only the copies of the
  *   max: then the sum moves by `(mx - v) * c` and the node is
  *   fixed in $O(1)$; otherwise recurse. Other beats problems keep
- *   this split, e.g. range `%= m`: break if `mx < m`, tag only if
+ *   this split, e.g. range `%= m` (no `add`): break if `mx < m`, tag only if
  *   `mx == mn` (a constant node: add the difference).
  * Time: amortized $O(log^2 n)$, $O(log n)$ without `add`
  */
@@ -83,5 +83,7 @@ struct Beats {
   void chmin(int l, int r, ll v) { go(0, l, r, v); }
   void chmax(int l, int r, ll v) { go(1, l, r, -v); }
   void add(int l, int r, ll v) { go(2, l, r, v); }
-  array<ll, 3> query(int l, int r) { return go(2, l, r, 0); }
+  array<ll, 3> query(int l, int r) {
+    return go(2, l, r, 0);
+  }
 };

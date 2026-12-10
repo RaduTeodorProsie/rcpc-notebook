@@ -13,7 +13,7 @@
  */
 #pragma once
 struct Lazy {
-  struct T { ll sum = 0, mn = LLONG_MAX; int len = 0; }; //!
+  struct T { ll sum = 0, mn = LLONG_MAX/2; int len = 0; }; //!
   using U = ll; //!
   U none = 0; //!
   T op(T a, T b) { //!

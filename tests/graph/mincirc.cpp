@@ -19,6 +19,7 @@ int main() {
       int a = rnd(0, n - 1), b = rnd(0, n - 1);
       sup[a] += s, sup[b] -= s;
     }
+    if (rnd(0, 4) == 0) sup[rnd(0, n - 1)] += rnd(-2, 2);  // unbalanced: infeasible
     MinCirc g(n);
     rep(v, 0, n) g.sup[v] += sup[v];
     for (auto [a, b, lo, hi, c] : es) g.addEdge(a, b, lo, hi, c);

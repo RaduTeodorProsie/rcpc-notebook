@@ -3,7 +3,7 @@
 # chapter to avoid gaps; set layout.window = 1 to forbid that).
 # A leading "+" ("+lazyvar.frag") keeps a file right after the previous one.
 
-title = "RCPC 2026"
+title = "SEERC 2026"
 team = "Yippee"
 members = ["Luchianov Teodor", "Prosie Radu-Teodor", "Verzotti Matteo"]
 university = "University of Bucharest"
@@ -26,7 +26,7 @@ dir = "contest"
 files = ["setup.typ", "+vimrc.vim", "+bashrc.sh", "+template.cpp", "+hash.sh",
          "stresstutorial.typ", "stress.sh", "gen_array.py", "gen_queries.py",
          "gen_string.py", "gen_tree.py", "gen_graph.py", "speedup.cpp",
-         "troubleshoot.typ"]
+         "troubleshoot.typ", "shell.typ"]
 
 [[chapter]]
 name = "Mathematics"
@@ -37,7 +37,7 @@ files = ["sums.typ", "combinatorics.typ", "fastcomb.typ", "formulas.typ", "proba
 name = "Number theory and algebra"
 dir = "number-theory"
 files = ["modint.h", "crt.h", "millerrabin.h", "pollard.h", "dlog.h", "sqrtmod.h",
-         "gauss.h", "det.h", "xorbasis.h", "floorsum.h"]
+         "gauss.h", "det.h", "xorbasis.h", "floorsum.h", "sieve.h"]
 
 [[chapter]]
 name = "Convolutions and polynomials"
@@ -63,7 +63,7 @@ dir = "graph"
 files = ["spfa.h", "dinic.h", "mcmf.h", "mincirc.h", "hopcroft.h", "hungarian.h", "blossom.h", "scc.h",
          "twosat.h", "lowlink.h", "euler.h", "lca.h", "hld.h", "hldorder.h", "virtualtree.h",
          "centroid.h", "treeiso.h", "linkcut.h", "dominator.h", "dmst.h", "mincut.h",
-         "maxclique.h", "edgecolor.h"]
+         "maxclique.h"]
 
 [[chapter]]
 name = "Strings"
@@ -76,7 +76,7 @@ name = "Geometry"
 dir = "geometry"
 files = ["point.h", "lines.h", "angle.h", "polygon.h", "hull.h",
          "closest.h", "halfplane.h", "circles.h", "tangents.h", "polycircle.h",
-         "minkowski.h", "manhattanmst.h", "polycut.h", "point3.h", "hull3.h"]
+         "minkowski.h", "manhattanmst.h", "polycut.h", "point3.h"]
 
 [[chapter]]
 name = "Dynamic programming"
@@ -86,4 +86,14 @@ files = ["dcopt.h", "knuth.h", "lis.h", "aliens.h", "slope.h"]
 [[chapter]]
 name = "Techniques"
 dir = "techniques"
-files = ["matrix.h", "parallelbs.h", "splitrebuild.h", "gray.h"]
+files = ["matrix.h", "parallelbs.h", "gray.h", "anneal.h"]
+
+[[chapter]]
+name = "Randomization"
+dir = "randomization"
+files = ["random.h", "tricks.typ"]
+
+[[chapter]]
+name = "C++ library"
+dir = "library"
+files = ["algorithms.typ", "containers.typ", "numbers.typ"]

@@ -14,7 +14,7 @@ struct SAM {
   vector<array<int, 26>> nx; //!
   int last = 0;
   SAM(const string& s) {
-    node(0, -1);
+    nx.reserve(2 * sz(s) + 1), node(0, -1);
     for (char c : s) extend(c - 'a'); //!
   }
   int node(int l, int lk) {
@@ -60,13 +60,13 @@ ll distinct(SAM& a) {
 int occurrences(SAM& a, const string& t) { // after countOcc
   int v = 0;
   for (char c : t)
-    if ((v = a.nx[v][c - 'a']) < 0) return 0;
+    if ((v = a.nx[v][c - 'a']) < 0) return 0; //!
   return a.cnt[v];
 }
 int longestCommon(SAM& a, const string& t) {
   int v = 0, l = 0, best = 0;
   for (char ch : t) {
-    int c = ch - 'a';
+    int c = ch - 'a'; //!
     while (v && a.nx[v][c] < 0) v = a.link[v], l = a.len[v];
     if (a.nx[v][c] >= 0) v = a.nx[v][c], ++l;
     best = max(best, l);
@@ -89,11 +89,11 @@ string kthDistinct(SAM& a, ll k) { // k <= distinct
   dfs(dfs, 0);
   string res;
   for (int v = 0; k > 0;)
-    rep(c, 0, 26) {
+    rep(c, 0, 26) { //!
       int u = a.nx[v][c];
       if (u < 0) continue;
       if (paths[u] >= k) {
-        res += char('a' + c), --k, v = u;
+        res += char('a' + c), --k, v = u; //!
         break;
       }
       k -= paths[u];

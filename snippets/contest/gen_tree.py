@@ -2,7 +2,7 @@
 # Description: `SEED [N] [W]`: $n$, then $n - 1$ edges `u v`
 #   (1-indexed) with a weight in $[1, W]$ if $W > 0$. Vertex $i$
 #   hangs from a random earlier one; labels and edge order are
-#   shuffled. Deep trees: parent from $[i - 3, i)$ instead.
+#   shuffled. Deep trees: parent from $[max(0, i - 3), i)$.
 import sys, random as rd
 A = sys.argv + [None] * 3
 rd.seed(int(A[1]))

@@ -49,14 +49,14 @@ struct Aho {
 ll totalMatches(Aho& a, const string& t) {
   ll r = 0;
   int v = 0;
-  for (char c : t) v = a.nx[v][c - 'a'], r += a.cnt[v];
+  for (char c : t) v = a.nx[v][c - 'a'], r += a.cnt[v]; //!
   return r;
 }
 // h[a.ends[i]] = number of occurrences of pattern i in t.
 vector<ll> hits(Aho& a, const string& t) {
   vector<ll> h(sz(a.nx));
   int v = 0;
-  for (char c : t) v = a.nx[v][c - 'a'], h[v]++;
+  for (char c : t) v = a.nx[v][c - 'a'], h[v]++; //!
   for (int i = sz(a.ord) - 1; i > 0; --i)
     h[a.link[a.ord[i]]] += h[a.ord[i]];
   return h;

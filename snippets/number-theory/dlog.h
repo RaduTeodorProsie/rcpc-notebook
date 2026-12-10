@@ -10,7 +10,7 @@ ll dlog(ll a, ll b, ll m) {
   auto mul = [&](ll x, ll y) { // mod the current m
     return ll((__int128)x * y % m);
   };
-  a %= m, b %= m;
+  a = (a % m + m) % m, b = (b % m + m) % m;
   ll k = 1 % m, add = 0, g;
   while ((g = __gcd(a, m)) > 1) {
     if (b == k) return add;

@@ -2,7 +2,8 @@
  * Name: Circles
  * Description: Intersections of a circle with a line or another
  *   circle (a tangent gives two equal points; none if concentric).
- *   `circum`: circumcentre. `mec`: minimum enclosing circle.
+ *   `circum`: circumcentre. `mec`: minimum enclosing circle
+ *   (shift far points near the origin first).
  * Time: `mec` $O(n)$ expected
  */
 #pragma once
@@ -19,7 +20,8 @@ vector<Pd> circleCircle(Pd a, double r1, Pd b, double r2) {
   double d2 = d.dist2();
   if (d2 == 0) return {};
   double x = (d2 + r1 * r1 - r2 * r2) / (2 * d2);
-  double h2 = r1 * r1 - x * x * d2;
+  double s = r1 + r2, t = r1 - r2;
+  double h2 = (s * s - d2) * (d2 - t * t) / (4 * d2);
   if (h2 < -1e-9) return {};
   Pd m = a + d * x;
   Pd off = d.perp() * sqrt(max(0.0, h2) / d2);

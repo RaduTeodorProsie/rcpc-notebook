@@ -5,7 +5,7 @@
  *   $(x_i, y_i)$, $x_i$ distinct. `lagrange(y, t)`: $p(t)$ for the
  *   polynomial of degree $< n$ with $p(i) = y_i$, $i = 0..n-1$
  *   (sums of $k$-th powers: $n = k + 2$ prefix sums). `T` is
- *   `mint` or `double` (doubles lose precision fast for $n > 20$).
+ *   `mint` or `double` (`interp` with doubles: only $n <= 12$).
  * Time: `interp` $O(n^2)$, `lagrange` $O(n)$ divisions
  */
 #pragma once

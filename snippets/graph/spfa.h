@@ -1,6 +1,6 @@
 /**
  * Name: SPFA and negative cycles
- * Description: Shortest distances from $s$ with any edge weights
+ * Description: Shortest distances from $s$ with any `int` weights
  *   (`g[v]` holds `{u, w}`; `LLONG_MAX` = unreachable). Returns
  *   (`d`, `neg`): `neg` iff a negative cycle is reachable from $s$
  *   (a path of $n$ edges repeats a vertex); then `d` is meaningless

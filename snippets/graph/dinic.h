@@ -1,8 +1,8 @@
 /**
  * Name: Dinic max flow
- * Description: Max flow from $s$ to $t$. After `flow`, the
- *   min cut is the set of vertices with `lvl[v]` $>= 0$.
- * Time: $O(V^2 E)$, $O(E sqrt(V))$ for unit capacities
+ * Description: Max flow from $s$ to $t != s$. After `flow`, the
+ *   min cut side of $s$ is `lvl[v]` $>= 0$.
+ * Time: $O(V^2 E)$, $O(E sqrt(V))$ for bipartite matching
  * Usage: Dinic d(n); d.addEdge(a, b, c); d.flow(s, t);
  */
 #pragma once

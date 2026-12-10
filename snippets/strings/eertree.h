@@ -5,7 +5,7 @@
  *   `last` is the longest palindromic suffix. After `count()`,
  *   `occ[v]` is the number of occurrences of node $v$. Distinct
  *   palindromes: number of nodes $- 2$; all palindromic
- *   substrings: $sum o c c$. Suffix links only shorten, so
+ *   substrings: $sum_(v >= 2) o c c[v]$ (`ll`). Suffix links only shorten, so
  *   `link[v]` $< v$: loops over $v = 2, 3, dots$ visit links first.
  * Time: $O(n Sigma)$
  */

@@ -3,14 +3,13 @@
  * Description: `mpow(A, e)` is $A^e$ modulo `MOD` (drop its line if
  *   `modint.h` is in); entries must be
  *   reduced mod `MOD` (write $-c$ as `MOD` $- c$). Linear recurrence
- *   $a_n = c_1 a_(n-1) + dots + c_k a_(n-k)$: the state
- *   $(a_(n-1), dots, a_(n-k))$ times the companion matrix (first row
- *   $c_1..c_k$, then $1$s just below the diagonal) gives the next
- *   state. Add a constant: one more state component fixed at $1$.
+ *   $a_n = c_1 a_(n-1) + dots + c_k a_(n-k)$: the companion matrix
+ *   (first row $c_1..c_k$, then $1$s just below the diagonal) times
+ *   the column $(a_(n-1), dots, a_(n-k))$ gives the next state. Add a constant: one more state component fixed at $1$.
  *   Prefix sums: one more component $s_n = s_(n-1) + a_n$. Walks:
  *   $(A^k)_(u v)$ counts walks of length $k$ from $u$ to $v$. With
- *   $(min, +)$ in place of $(+, dot)$ in `mul`: shortest walk with
- *   exactly $k$ edges.
+ *   $(min, +)$ for $(+, dot)$, $infinity$ for 0 and 0 for 1 (in `mul`,
+ *   its `if` and `mpow`): shortest walk with exactly $k$ edges.
  * Usage: Mat T = {{1, 1}, {1, 0}}; // Fibonacci
  *   ll f = mpow(T, n)[0][1]; // F_n
  * Time: $O(k^3 log e)$

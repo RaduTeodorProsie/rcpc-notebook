@@ -3,7 +3,8 @@
  * Description: Each half-plane is the left side of the directed
  *   line from `p` to `q`. Returns the vertices of the bounded
  *   intersection in counter-clockwise order, or empty. Add four
- *   big box sides if the result could be unbounded.
+ *   big box sides if the result could be unbounded. Unreliable if
+ *   the intersection has area 0 (may even give NaN).
  * Time: $O(n log n)$
  */
 #pragma once
@@ -24,7 +25,7 @@ vector<Pd> halfPlanes(vector<HP> H) {
   });
   deque<HP> dq;
   auto last2 = [&] {
-    return inter(dq.back(), dq.end()[-2]);
+    return inter(dq.end()[-2], dq.back());
   };
   for (auto& h : H) {
     while (sz(dq) > 1 && h.out(last2()))

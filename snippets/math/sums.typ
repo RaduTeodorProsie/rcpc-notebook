@@ -13,5 +13,5 @@
     for a smooth $f$: \
     $sum_(i=a)^(b-1) f(i) approx integral_a^b f(x) d x + (f(a) - f(b))\/2$ \
     $+ (f'(b) - f'(a))\/12 - (f'''(b) - f'''(a))\/720$ \
-    e.g. $H_n = sum_(i=1)^n 1\/i approx ln n + 0.5772 + 1\/(2n)$],
+    e.g. $H_n = sum_(i=1)^n 1\/i approx ln n + 0.5772156649 + 1\/(2n)$],
 )

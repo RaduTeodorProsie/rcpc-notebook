@@ -6,7 +6,7 @@
  *   $n - 1$. `igray` inverts it; from mask $x$: `x ^ gray(i)`.
  *   `kgray(m, n, k)`: $m$-th word of $n$ digits in $0..k-1$
  *   (digit 0 first); a step moves one digit by $plus.minus 1$.
- *   `combs(n, k)`: $k$-subsets of $0..n-1$ as masks; a step
+ *   `combs(n, k)`, $k <= n$: $k$-subsets of $0..n-1$ as masks; a step
  *   swaps one element out and one in, cyclically.
  *   `sjt(n)`: all permutations; a step swaps two neighbours.
  * Time: lists $O(n)$ per item

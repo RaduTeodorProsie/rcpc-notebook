@@ -18,6 +18,6 @@
   [Triangle], [sides $a, b, c$ opposite the angles $A, B, C$; $s = (a+b+c)\/2$; $R$ = circumradius (circle through the vertices), $r$ = inradius (circle tangent to the sides). Area $S = a b sin C\/2 = sqrt(s(s-a)(s-b)(s-c)) = a b c\/(4R) = r s$],
   [Laws], [$c^2 = a^2 + b^2 - 2 a b cos C$, #h(3pt) $a\/sin A = b\/sin B = c\/sin C = 2R$],
   [Solids], [sphere $4/3 pi r^3$, area $4 pi r^2$; cone $pi r^2 h\/3$; cap of height $h$: $pi h^2 (3r - h)\/3$],
-  [Sphere dist.], [$r arccos(sin phi_1 sin phi_2 + cos phi_1 cos phi_2 cos(lambda_1 - lambda_2))$, $phi$ latitude, $lambda$ longitude],
-  [Planar graph], [$V - E + F = 1 + C$ ($C$ components, $F$ counts the outer face), #h(3pt) $E <= 3V - 6$],
+  [Sphere dist.], [$r arccos(sin phi_1 sin phi_2 + cos phi_1 cos phi_2 cos(lambda_1 - lambda_2))$, $phi$ latitude, $lambda$ longitude; clamp to $[-1, 1]$ before $arccos$],
+  [Planar graph], [$V - E + F = 1 + C$ ($C$ components, $F$ counts the outer face), #h(3pt) $E <= 3V - 6$ (simple, $V >= 3$)],
 )

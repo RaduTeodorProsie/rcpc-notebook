@@ -79,7 +79,7 @@ times the times on an Apple Silicon laptop; on a slower machine run
 Stress testing during the contest: `snippets/contest/` has one
 generator per input model (`gen_array.py`, `gen_queries.py`, `gen_string.py`,
 `gen_tree.py`, `gen_graph.py`; `python3 gen_X.py SEED [maxima...]`) and
-`stress.sh` (`./stress.sh "gen_tree.py 6" 1000`).
+`stress.sh` (`sh stress.sh "gen_tree.py 6" 1000`).
 
 ## Layout
 

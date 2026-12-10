@@ -5,12 +5,14 @@
  *   $f$ at both ends and the middle; split the interval in two
  *   until the halves agree with the whole to within
  *   $15 dot e p s$ (then the error is about $e p s$). It always
- *   splits at least 6 times, so a narrow peak is not missed. At
+ *   splits at least 6 times, so a peak wider than
+ *   $(b - a)\/256$ is not missed. `eps` is absolute: for an answer
+ *   above $10^3$ pass $10^(-12) dot |"answer"|$ or scale $f$, else it hangs. At
  *   a kink or a jump (area of a union of circles, a piecewise
  *   function) it is much faster and more precise to call it on
  *   each smooth piece and add.
  * Usage: integrate(0, 1, [](double x) { return x * x; });
- * Time: 2 calls of $f$ per split, at least $129$
+ * Time: 2 calls of $f$ per split, at least $257$
  */
 #pragma once
 // [a, b] with f at a, mid, b known; s: Simpson on [a, b]

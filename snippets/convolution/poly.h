@@ -4,8 +4,8 @@
  *   `inverse<M>(a, n)` is the first $n$ coefficients of the power
  *   series $1\/a$ ($a_0 != 0$). Newton's method: if $a b equiv 1$
  *   mod $x^k$, then $b' = b(2 - a b)$ is right mod $x^(2k)$, so
- *   each round doubles the number of correct terms. Power series
- *   $p\/q$: `conv(p, inverse(q, n))`. `divMod<M>(a, b)` is $(q, r)$
+ *   each round doubles the number of correct terms. First $n$
+ *   terms of $p\/q$: `conv(p, inverse(q, n))`. `divMod<M>(a, b)` is $(q, r)$
  *   with $a = q b + r$, $deg r < deg b$; the last coefficient of
  *   $b$ must be nonzero. Reversing the coefficient order turns
  *   $a = q b + r$ into a statement mod $x^(deg a - deg b + 1)$

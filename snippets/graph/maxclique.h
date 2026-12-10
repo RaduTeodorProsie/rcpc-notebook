@@ -4,8 +4,8 @@
  *   candidates bounds how much a branch can still add. `g[v]` is
  *   the neighbour set of $v$ (symmetric, no self-loops). Max
  *   independent set: the clique of the complement. Random
- *   graphs, $n = 128$: $< 50$ ms up to edge density $0.8$,
- *   about 2 s at $0.95$.
+ *   graphs, $n = 128$: about 50 ms at edge density $0.8$, up to
+ *   3 s at $0.95$; structured ones can be far slower.
  * Usage: MaxClique mc(g); vi c = mc.run();
  * Time: exponential
  */

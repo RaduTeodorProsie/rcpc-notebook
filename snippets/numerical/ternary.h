@@ -3,13 +3,13 @@
  * Description: `ternInt(lo, hi, f)` is the smallest $x$ in
  *   $[l o, h i]$ where $f$ is maximal, if $f$ strictly increases
  *   up to its maximum and never increases after it (a flat top is
- *   fine, flat parts elsewhere are not). It binary searches for
+ *   fine, flat parts before it are not). It binary searches for
  *   the first $x$ with $f(x) >= f(x + 1)$. `golden(a, b, f)` is
  *   the same on reals: it keeps two probes at the golden ratio
  *   points, so each step reuses one value and costs a single call
  *   of $f$; the interval shrinks by $0.618$ per step. Minimum:
  *   negate $f$.
- * Time: $O(log(h i - l o))$ calls, `golden` `it` calls
+ * Time: $O(log(h i - l o))$ calls, `golden` `it` $+ 2$ calls
  */
 #pragma once
 template <class F> ll ternInt(ll lo, ll hi, F f) {

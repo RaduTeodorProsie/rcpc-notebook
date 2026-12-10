@@ -3,7 +3,7 @@
 #   $C = 1$ needs more), then $m$
 #   edges `u v` (1-indexed, no loops or multi-edges) with a weight
 #   in $[1, W]$ if $W > 0$. $C = 1$: connected (a random spanning
-#   tree first). Directed: take pairs $(u, v)$ with $u != v$ instead.
+#   tree first). Directed: take all pairs $u != v$, print `u, v` unshuffled.
 import sys, random as rd
 A = sys.argv + [None] * 5
 rd.seed(int(A[1]))

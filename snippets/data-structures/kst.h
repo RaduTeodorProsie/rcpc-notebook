@@ -3,7 +3,7 @@
  * Description: Position $i$ holds a value $b_i$ and a speed $a_i$.
  *   `heat(l, r, d)`, $d >= 0$: every $i$ in $[l, r)$ moves forward
  *   $d$ units of time, $b_i += a_i d$. `query(l, r)`: max $b_i$.
- *   `set(i, a, b)`. So it is max over lines $a_i t + b_i$ where
+ *   `set(i, {a, b})`. So it is max over lines $a_i t + b_i$ where
  *   each position has its own clock $t$; e.g. DP transitions
  *   $max_j (a_j x + b_j)$ where $x$ grows on ranges of $j$. Each node
  *   stores its winning line and `melt`, the time until some

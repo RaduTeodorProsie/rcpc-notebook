@@ -1,6 +1,5 @@
 #include "techniques/matrix.h"
 #include "techniques/parallelbs.h"
-#include "techniques/splitrebuild.h"
 #include "testlib.h"
 int main() {
   rep(it, 0, 200) {  // matrix: linear recurrence
@@ -44,24 +43,5 @@ int main() {
         CHECK(p[q] == want);
       } else CHECK(p[q] == 0);
     }
-  }
-  rep(it, 0, 200) {  // split and rebuild
-    int n = rnd(1, 30);
-    vector<ll> a = rvec(n, -9, 9);
-    SplitRebuild s(a);
-    int Q = 100, B = 10;
-    rep(q, 0, Q) {
-      if (q % B == 0) s.rebuild();
-      int l = rnd(0, n), r = rnd(0, n);
-      if (l > r) swap(l, r);
-      if (rnd(0, 1)) s.reverse(l, r), reverse(a.begin() + l, a.begin() + r);
-      else {
-        ll w = 0;
-        rep(i, l, r) w += a[i];
-        CHECK(s.sum(l, r) == w);
-      }
-    }
-    s.rebuild();
-    CHECK(s.a == a);
   }
 }

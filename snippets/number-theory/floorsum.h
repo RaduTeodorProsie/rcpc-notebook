@@ -12,12 +12,12 @@ ll floorSum(ll n, ll m, ll a, ll b) {
   ull r = 0;
   if (a < 0) {
     ll a2 = (a % m + m) % m;
-    r -= ull(n) * (n - 1) / 2 * ull((a2 - a) / m);
+    r -= ull(n) * (n - 1) / 2 * ((ull(a2) - a) / m);
     a = a2;
   }
   if (b < 0) {
     ll b2 = (b % m + m) % m;
-    r -= ull(n) * ull((b2 - b) / m);
+    r -= ull(n) * ((ull(b2) - b) / m);
     b = b2;
   }
   ull N = n, M = m, A = a, B = b;

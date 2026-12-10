@@ -3,8 +3,8 @@
  * Description: Fills $d p[i] = min_(k < i) (p r e v[k] + C(k, i))$
  *   for $i in [l o, h i)$, when the best $k$ is non-decreasing in
  *   $i$ (true if $C$ satisfies the quadrangle inequality).
- *   Call once per layer: `dc(1, n + 1, 0, n, C, prev, dp)`.
- *   Unreachable states: `prev[k]` $>= 10^18$.
+ *   Call once per layer: `dc(0, n + 1, 0, n, C, prev, dp)`.
+ *   Unreachable states: `prev[k]` $>= 10^18$; $C$ must be finite.
  * Time: $O(n log n)$ evaluations of $C$ per layer
  */
 #pragma once

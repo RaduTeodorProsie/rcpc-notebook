@@ -50,7 +50,7 @@
 // ones meant to be edited and get a gray background.
 #let listing(code, lang, marks, off: 0, dotted: false) = {
   show raw.line: l => if (l.number + off) in marks {
-    highlight(fill: luma(218), top-edge: "ascender", bottom-edge: "descender", extent: 0.6pt, l)
+    highlight(fill: luma(218), top-edge: 0.8em, bottom-edge: "descender", extent: 0.6pt, l)
   } else { l }
   let rule = if dotted { (paint: luma(150), thickness: 0.7pt, dash: "dotted") } else { 0.6pt + luma(170) }
   block(width: 100%, stroke: (left: rule), inset: (left: 3.5pt, top: 1pt, bottom: 1pt),
@@ -130,12 +130,12 @@
   v(5pt)
   line(length: 100%, stroke: 0.7pt)
   for (ci, ch) in chapters.enumerate() {
-    v(4pt)
+    v(2.2pt)
     text(font: sans, weight: "bold", size: 6.5pt, tracking: 0.06em)[#(ci + 1) #h(2pt) #upper(ch.name)]
     v(1.5pt)
     let cells = ch.items.enumerate().map(((ii, it)) => [#it.title #box(width: 1fr,
       repeat(text(fill: luma(175))[.#h(1.2pt)])) #lbl(str(ci) + "-" + str(ii))])
-    grid(columns: (1fr, 1fr), column-gutter: 9pt, row-gutter: 1.7pt, ..cells)
+    grid(columns: (1fr, 1fr), column-gutter: 9pt, row-gutter: 1.5pt, ..cells)
   }
 }
 

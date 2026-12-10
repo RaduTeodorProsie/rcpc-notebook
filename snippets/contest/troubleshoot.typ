@@ -21,14 +21,14 @@
   - Explain the code to a teammate; rewrite it.
 ], [
   #hd[Runtime error]
-  - Index out of range: compile with `-fsanitize`.
+  - Index out of range: compile with #box(`-fsanitize`).
   - Stack overflow from deep recursion.
   - Division by zero, `sqrt` or `log` of a negative.
   - Iterators invalidated by `push_back`/`erase`.
   - `-D_GLIBCXX_DEBUG`: checked `[]` and iterators.
   - Is it a crash? First line of `main`: \
     `signal(SIGSEGV, [](int) { _Exit(0); });` \
-    turns it into WA (also `SIGFPE`, `SIGABRT`).
+    turns it into WA (not stack overflow; also `SIGFPE`, `SIGABRT`).
   - NaN or $plus.minus infinity$? `feenableexcept(FE_INVALID |` \
     `FE_DIVBYZERO | FE_OVERFLOW)` crashes at the first one
     (Linux only).

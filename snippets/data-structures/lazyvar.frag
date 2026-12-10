@@ -18,9 +18,9 @@ U comp(U f, U g) { return f != none ? f : g; }
 // Each element x becomes b x + c, so a sum of len elements
 // becomes b sum + c len. comp(f, g) is f after g:
 // bf (bg x + cg) + cf = (bf bg) x + (bf cg + cf).
-// Assign v is
-// (0, v), add v is (1, v), multiply by v is (v, 0); none is
-// (1, 0), the map x -> x. Uses the global MOD.
+// Assign v is (0, v), add v is (1, v), multiply by v is
+// (v, 0); none is (1, 0), the map x -> x. Uses the global
+// MOD; reduce b, c and v to [0, MOD) first.
 struct T { ll sum = 0; int len = 0; };
 using U = pair<ll, ll>; // (b, c)
 U none = {1, 0};

@@ -22,6 +22,6 @@ ll readInt() {
   if (neg) c = gc();
   ll x = 0;
   for (; '0' <= c && c <= '9'; c = gc())
-    x = 10 * x + c - '0';
+    x = 10 * x + (c - '0');
   return neg ? -x : x;
 }

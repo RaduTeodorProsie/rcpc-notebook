@@ -1,5 +1,4 @@
 #include "graph/maxclique.h"
-#include "graph/edgecolor.h"
 #include "testlib.h"
 int main() {
   rep(it, 0, 3000) {  // max clique vs brute force over subsets
@@ -30,24 +29,5 @@ int main() {
     vi c = MaxClique(g).run();
     CHECK(sz(c) >= k);
     for (int a : c) for (int b : c) if (a != b) CHECK(g[a][b]);
-  }
-  rep(it, 0, 3000) {  // edge colouring: proper, colours in [0, D]
-    int n = rnd(1, it < 2000 ? 8 : 60);
-    double p = rndd(0, 1);
-    vector<pii> es;
-    rep(i, 0, n) rep(j, 0, i) if (rndd(0, 1) < p) es.push_back(rnd(0, 1) ? pii{i, j} : pii{j, i});
-    shuffle(all(es), trng);
-    if (es.empty()) continue;
-    vi deg(n);
-    for (auto [a, b] : es) deg[a]++, deg[b]++;
-    int D = *max_element(all(deg));
-    vi col = edgeColor(n, es);
-    CHECK(sz(col) == sz(es));
-    vector<set<int>> at(n);
-    rep(i, 0, sz(es)) {
-      CHECK(0 <= col[i] && col[i] <= D, "it=%d colour %d, D=%d", it, col[i], D);
-      auto [a, b] = es[i];
-      CHECK(at[a].insert(col[i]).second && at[b].insert(col[i]).second, "it=%d clash", it);
-    }
   }
 }

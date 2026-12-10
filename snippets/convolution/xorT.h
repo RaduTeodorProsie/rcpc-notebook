@@ -5,7 +5,7 @@
  *   transform divided by $2^B$ (`inv`; modulo a prime, multiply by
  *   the inverse of $2^B$ instead). XOR convolution
  *   $c_k = sum_(i xor j = k) a_i b_j$: transform both, multiply
- *   pointwise, invert.
+ *   pointwise, invert. Needs $sum |a| dot sum |b| < 2^63$.
  * Usage: xorT(a), xorT(b);
  *   rep(i, 0, sz(a)) a[i] *= b[i];
  *   xorT(a, true); // a = XOR convolution

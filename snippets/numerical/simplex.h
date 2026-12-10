@@ -1,8 +1,9 @@
 /**
  * Name: Simplex
  * Description: Maximizes $c^T x$ subject to $A x <= b$, $x >= 0$:
- *   returns the maximum and sets `x`, or `-LP::inf` if infeasible,
- *   `LP::inf` if unbounded. $>=$: negate the row; $=$: both; a free
+ *   returns the maximum and sets `x`; `LP::inf` if unbounded,
+ *   its negative if infeasible. `eps` is absolute: for large numbers
+ *   scale each row, $b$ and $c$ to max 1 first ($x$ scales with $b$). $>=$: negate the row; $=$: both; a free
  *   variable is $x' - x''$; minimize: negate $c$. Dual:
  *   max ${c^T x | A x <= b, x >= 0} =$
  *   min ${b^T y | A^T y >= c, y >= 0}$ if either is finite.
@@ -46,8 +47,8 @@ struct LP {
         if (N[j] != -phase && lt(D[x], j, s)) s = j;
       if (D[x][s] >= -eps) return true;
       rep(i, 0, m) if (D[i][s] > eps) { // leaving: tightest
-        pair a(D[i][n + 1] / D[i][s], B[i]);
-        if (r < 0 || a < pair(D[r][n + 1] / D[r][s], B[r]))
+        pair a(D[i][n + 1] / D[i][s], rand() % 2);
+        if (r < 0 || a < pair(D[r][n + 1] / D[r][s], 1))
           r = i;
       }
       if (r < 0) return false;

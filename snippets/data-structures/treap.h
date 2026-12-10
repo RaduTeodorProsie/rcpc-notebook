@@ -51,7 +51,7 @@ Node* merge(Node* a, Node* b) {
   return b;
 }
 // --- uses ---
-// Each returns the new root.
+// All but rangeSum return the new root.
 Node* insert(Node* t, int pos, ll v) {
   auto [a, b] = split(t, pos);
   return merge(merge(a, new Node(v)), b);

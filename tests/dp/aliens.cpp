@@ -53,6 +53,10 @@ int main() {
     ll minMost = *min_element(opt.begin() + 1, opt.begin() + k + 1);
     ll minLeast = *min_element(opt.begin() + k, opt.end());
     if (big <= 100) CHECK(aliens(solveMin, k, -C, C) == opt[k], "it=%d exact", it);
+    auto g = [&](ll l) {
+      auto [v, c] = solveMax(l); return pair(-v, c);
+    };
+    if (big <= 100) CHECK(-aliens(g, k, -C, C) == -opt[k], "it=%d exact max", it);
     CHECK(minAtMost(solveMin, k, C) == minMost, "it=%d min at most", it);
     CHECK(maxAtMost(solveMax, k, C) == -minMost, "it=%d max at most", it);
     if (big <= 100) {  // -C * n would overflow at the large sizes
