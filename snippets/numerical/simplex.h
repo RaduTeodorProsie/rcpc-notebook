@@ -26,7 +26,7 @@ struct LP {
   }
   void pivot(int r, int s) { // swap basic B[r], free N[s]
     double inv = 1 / D[r][s];
-    rep(i, 0, m + 2) if (i != r && abs(D[i][s]) > eps) {
+    rep(i, 0, m + 2) if (i != r && D[i][s] != 0) {
       double k = D[i][s] * inv;
       rep(j, 0, n + 2) D[i][j] -= D[r][j] * k;
       D[i][s] = D[r][s] * k;

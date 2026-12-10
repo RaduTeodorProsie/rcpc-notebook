@@ -10,9 +10,10 @@
 #include "point.h"
 vector<Pd> circleLine(Pd c, double r, Pd a, Pd b) {
   Pd d = b - a, p = a + d * ((c - a).dot(d) / d.dist2());
-  double h2 = r * r - (c - p).dist2();
+  double l = d.len(), x = d.cross(c - a) / l;
+  double h2 = (r - x) * (r + x); // x: distance to the line
   if (h2 < -1e-9) return {};
-  Pd off = d * (sqrt(max(0.0, h2)) / d.len());
+  Pd off = d * (sqrt(max(0.0, h2)) / l);
   return {p - off, p + off};
 }
 vector<Pd> circleCircle(Pd a, double r1, Pd b, double r2) {

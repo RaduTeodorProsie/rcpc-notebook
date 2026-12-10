@@ -2,9 +2,10 @@
  * Name: Half-plane intersection
  * Description: Each half-plane is the left side of the directed
  *   line from `p` to `q`. Returns the vertices of the bounded
- *   intersection in counter-clockwise order, or empty. Add four
- *   big box sides if the result could be unbounded. Unreliable if
- *   the intersection has area 0 (may even give NaN).
+ *   intersection in counter-clockwise order; empty if its area is
+ *   0. Add four big box sides if it could be unbounded. If a single
+ *   point or segment should count too, first move every line
+ *   $10^(-7)$ to its right.
  * Time: $O(n log n)$
  */
 #pragma once
@@ -13,7 +14,7 @@ struct HP {
   Pd p, d;
   double ang;
   HP(Pd a, Pd b) : p(a), d(b - a), ang(atan2(d.y, d.x)) {}
-  bool out(Pd r) const { return d.cross(r - p) < -1e-9; }
+  bool out(Pd r) const { return d.cross(r - p) < 1e-9; }
 };
 Pd inter(const HP& s, const HP& t) {
   double k = (t.p - s.p).cross(t.d) / s.d.cross(t.d);

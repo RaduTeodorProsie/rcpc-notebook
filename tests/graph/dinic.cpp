@@ -1,10 +1,14 @@
 #include "graph/dinic.h"
 #include "testlib.h"
 int main() {
-  rep(it, 0, 500) {
-    int n = rnd(2, 7), m = rnd(0, 12), s = 0, t = n - 1;
+  rep(it, 0, 4000) {  // sparse layered graphs too: there paths must be undone through reverse edges
+    int n = rnd(2, 10), m = rnd(0, 3 * n), s = 0, t = n - 1;
     vector<array<ll, 3>> es;
-    rep(i, 0, m) es.push_back({rnd(0, n - 1), rnd(0, n - 1), rnd(0, 5)});
+    ll C = it % 4 ? it % 4 * 2 - 1 : 1000000000000000;
+    rep(i, 0, m) {
+      ll a = rnd(0, n - 1), b = it % 2 ? min<ll>(n - 1, a + rnd(1, 3)) : rnd(0, n - 1);
+      es.push_back({a, b, rnd(0, C)});
+    }
     Dinic d(n);
     for (auto [a, b, c] : es) d.addEdge(a, b, c);
     ll f = d.flow(s, t);
@@ -16,6 +20,15 @@ int main() {
       best = min(best, c);
     }
     CHECK(f == best);
+    vector<ll> bal(n);  // the flow on each edge is the capacity of its reverse
+    vi pos(n);
+    for (auto [a, b, cap] : es) {
+      auto& e = d.g[a][pos[a]++];
+      ll x = d.g[b][a == b ? pos[a]++ : pos[b]++].c;
+      CHECK(x >= 0 && e.c >= 0 && x + e.c == cap);
+      bal[a] -= x, bal[b] += x;
+    }
+    rep(v, 0, n) CHECK(bal[v] == (v == t ? f : v == s ? -f : 0));
     auto side = minCut(d);
     ll c = 0;
     for (auto [a, b, cap] : es) if (side[a] && !side[b]) c += cap;

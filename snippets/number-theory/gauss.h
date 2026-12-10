@@ -5,8 +5,9 @@
  *   (free variables $0$), or $-1$ if there is none; with $b = 0$
  *   the result is the rank of $A$. Written for `double`; for a
  *   prime modulus pass `mint` matrices and also define
- *   `double abs(mint x) { return x.v; }`. For `double` first divide
- *   each row by its largest |coefficient| (fixed eps!).
+ *   `double abs(mint x) { return x.v; }`. For `double` (fixed eps!)
+ *   first divide each row by its largest |coefficient|, then the
+ *   column $b$ by its largest |value| (multiply `x` back).
  * Time: $O(n m min(n, m))$
  */
 #pragma once

@@ -107,6 +107,26 @@ int main() {
       CHECK(n.dot(b - a) == 0 && n.dot(c - a) == 0);
     }
   }
+  rep(it, 0, 2000) {  // rot, and the 3D formulas in the description
+    double a = rndd(-7, 7), b = rndd(-7, 7), len = rndd(0.1, 9);
+    Pd p = Pd{len * cos(a), len * sin(a)}.rot(b);
+    CHECK(near(p.x, len * cos(a + b)) && near(p.y, len * sin(a + b)));
+    CHECK((P<ll>{3, 4}.rot(M_PI / 2) - Pd{-4, 3}).len() < 1e-9 && (P<ll>{3, 4}.perp() == P<ll>{-4, 3}));
+    using D = P3<double>;
+    auto r3 = [] { return D{rndd(-5, 5), rndd(-5, 5), rndd(-5, 5)}; };
+    D u = r3(), v = r3(), w = r3(), q = r3(), d = r3(), e = r3(), n = (v - u).cross(w - u);
+    if (n.len() < 0.1 || fabs(n.dot(d)) < 0.1 || d.cross(e).len() < 0.1) continue;
+    D x = q + d * (n.dot(u - q) / n.dot(d));  // line meets plane
+    CHECK(fabs(n.dot(x - u)) < 1e-6 && (x - q).cross(d).len() < 1e-6);
+    D foot = q - n * (n.dot(q - u) / n.dist2());
+    CHECK(near((q - foot).len(), fabs(n.dot(q - u) / n.len())) && fabs(n.dot(foot - u)) < 1e-6);
+    D near1 = u + d * ((q - u).dot(d) / d.dist2());  // point to line
+    CHECK(near((q - near1).len(), (q - u).cross(d).len() / d.len()));
+    // lines u + t d, v + s e: the closest points solve a 2 x 2 system
+    double dd = d.dist2(), ee = e.dist2(), de = d.dot(e), k1 = (v - u).dot(d), k2 = (v - u).dot(e), D2 = dd * ee - de * de;
+    double t = (k1 * ee - k2 * de) / D2, s = (k1 * de - k2 * dd) / D2;
+    CHECK(near((u + d * t - (v + e * s)).len(), fabs((v - u).dot(d.cross(e))) / d.cross(e).len()));
+  }
   rep(it, 0, 500) {  // Manhattan MST vs all pairs
     int n = rnd(1, 30);
     vector<P<ll>> ps(n);

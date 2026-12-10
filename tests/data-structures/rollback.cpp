@@ -24,6 +24,7 @@ int main() {
       int comps = n;
       for (auto [a, b] : ops) comps -= ref.join(a, b);
       CHECK(d.comps == comps);
+      rep(x, 0, n) CHECK(d.p[d.find(x)] == -ref.size(x));
       rep(x, 0, n) rep(y, 0, n)
         CHECK((d.find(x) == d.find(y)) == (ref.find(x) == ref.find(y)));
     }
